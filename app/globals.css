@@ -135,6 +135,7 @@ body {
 .callout,
 .headline,
 .clipping,
+.skillCard,
 .door,
 .endAvi,
 .chart figcaption,
@@ -333,10 +334,12 @@ body {
   background: var(--color-surface);
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
+  border: 0;
   border-radius: 4px;
   padding: 8px 12px;
   font-size: 12px;
-  transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   position: absolute;
   bottom: 3.2vh;
   left: 7vw;
@@ -349,6 +352,202 @@ body {
 .madeHow:hover,
 .madeHow:focus-visible {
   rotate: 0deg;
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   RESUME MODAL POPUP
+   ========================================================================= */
+
+.resumeModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 18, 16, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: vox-fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.resumeModal {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #141210;
+  border-radius: 6px;
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: vox-modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.resumeModalBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f5f2eb;
+  border-bottom: 1px solid #e4dfd5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.resumeModalActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumeBtn {
+  border: 1px solid #14121022;
+  background: #fff;
+  color: #141210;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.resumeBtn:hover {
+  background: #141210;
+  color: #fff;
+}
+
+.resumeBtnPrimary {
+  background: #141210;
+  color: #fff;
+  border-color: #141210;
+}
+
+.resumeBtnPrimary:hover {
+  background: var(--color-tech);
+  border-color: var(--color-tech);
+}
+
+.resumeScroll {
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 44px);
+  background: #fff;
+}
+
+.resumeSheet {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #111;
+  line-height: 1.42;
+  font-size: 13.5px;
+}
+
+.resumeSheet h1 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.resumeContactLine {
+  text-align: center;
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.resumeContactLine a {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.resumeSecTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.2px solid #222;
+  padding-bottom: 2px;
+  margin: 14px 0 8px;
+}
+
+.resumeRowHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.resumeRowSub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-style: italic;
+  color: #333;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.resumeBullets {
+  margin: 0 0 8px 18px;
+  padding: 0;
+  list-style: disc;
+}
+
+.resumeBullets li {
+  margin-bottom: 3px;
+}
+
+.resumeSkillRow {
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+@keyframes vox-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vox-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resumeModalBackdrop,
+  .resumeModal,
+  .resumeScroll,
+  .resumeSheet,
+  .resumeSheet * {
+    visibility: visible;
+  }
+  .resumeModalBackdrop {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .resumeModal {
+    box-shadow: none;
+    max-height: none;
+    width: 100%;
+  }
+  .resumeModalBar {
+    display: none;
+  }
+  .resumeScroll {
+    padding: 0;
+    overflow: visible;
+  }
 }
 
 /* =========================================================================
@@ -818,16 +1017,20 @@ body {
    ========================================================================= */
 
 .map {
+  z-index: 1;
   aspect-ratio: 1;
   width: min(78svh, 94vw);
   position: relative;
   rotate: -0.8deg;
+  background: #f5f2eb;
   box-shadow: 0 30px 60px -30px #0006;
 }
 
 .map > img:first-child {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .mapPin {
@@ -836,14 +1039,14 @@ body {
   transform: translateY(calc((1 - var(--t)) * (1 - var(--t)) * -60svh));
   opacity: clamp(0, var(--t) * 4, 1);
   position: absolute;
-  top: 43%;
-  left: 41%;
+  top: 36.5%;
+  left: 60.5%;
 }
 
 .callout {
   z-index: 3;
   --r: 2deg;
-  width: min(330px, 70vw);
+  width: min(380px, 70vw);
   opacity: calc(clamp(0, var(--t) * 4, 1) - clamp(0, (var(--p) - 0.56) * 15, 1));
   background: #fff;
   padding: 18px 20px;
@@ -923,6 +1126,94 @@ body {
   text-decoration-color: var(--color-learn);
   text-underline-offset: 4px;
   text-decoration-thickness: 4px;
+}
+
+/* =========================================================================
+   SKILLS SECTION (RESUME-ONLY TECHNICAL SKILLS)
+   ========================================================================= */
+
+.skillsStage {
+  z-index: 4;
+  width: min(1140px, 92vw);
+  display: grid;
+  gap: clamp(16px, 2.4vh, 28px);
+  align-content: center;
+  padding-bottom: 6vh;
+}
+
+.skillsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skillsTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.skillCard {
+  background: #fff var(--paper-tex) 0 0 / 384px;
+  padding: clamp(18px, 2.2vw, 26px) clamp(16px, 1.8vw, 22px) clamp(16px, 1.8vw, 22px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 22px 36px -22px #0006;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skillCard:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.015) !important;
+  box-shadow: 0 28px 46px -18px #0007;
+  z-index: 6;
+}
+
+.skillCardTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-tech);
+  border-bottom: 1.5px solid #1412101a;
+  padding-bottom: 8px;
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skillTag {
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  color: var(--color-ink);
+  background: #f3efe6;
+  border: 1px solid #1412101f;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skillTag:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-1px);
 }
 
 /* =========================================================================
@@ -1148,15 +1439,39 @@ body {
     overflow: hidden;
   }
   .callout {
-    inset: auto auto 24vh 5vw;
+    inset: auto auto 27vh 5vw;
+    padding: 14px 16px;
+  }
+  .callout b {
+    font-size: clamp(38px, 10vw, 54px);
   }
   .calloutTwo {
-    bottom: 9vh;
+    bottom: 5vh;
     left: auto;
     right: 5vw;
   }
   .headline:nth-of-type(n + 5) {
     display: none;
+  }
+  .skillsStage {
+    width: 92vw;
+    gap: 12px;
+    padding-bottom: 8vh;
+  }
+  .skillsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .skillCard {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .skillCard:last-child {
+    grid-column: 1 / -1;
+  }
+  .skillTag {
+    font-size: 11px;
+    padding: 4px 7px;
   }
   .endAvi {
     width: 30vw;

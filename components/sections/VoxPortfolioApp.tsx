@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import profileData from "@/data/profile.json";
 import experienceData from "@/data/experience.json";
@@ -86,6 +86,16 @@ function Hl({ a, b, children }: { a: number; b: number; children: React.ReactNod
 
 export function VoxPortfolioApp() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setResumeOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [resumeOpen]);
 
   useEffect(() => {
     const root = containerRef.current;
@@ -174,116 +184,143 @@ export function VoxPortfolioApp() {
     {
       years: "2026",
       company: "Creative Homme",
-      note: "LIVE IN BAHRAIN",
-      role: "Trainee Software Engineer · Wiimo",
+      note: "FEB 2026 – AUG 2026",
+      role: "Trainee Software Engineer · Jamshedpur, India",
       summary:
-        "Shipped a production AI voice ordering agent live in the Bahrain/Gulf restaurant market. Sub-500ms voice turnaround, custom Whisper acoustic fine-tuning, and robust GPT-4o function calling for POS sync.",
-      stat: ["SUB-500MS", "LIVE VOICE AI AGENT"],
+        "Built and shipped a production AI voice ordering agent for the Bahrain market with GPT-4o function calling across 6 custom tools, real-time SSE streaming, Whisper STT, OpenAI TTS with VAD barge-in, Redis branch-lock state, and a zero-downtime migration to Anthropic Claude API.",
+      stat: ["6 TOOLS", "ZERO-DOWNTIME CLAUDE MIGRATION"],
       shot: { src: "/images/projects/wiimo.svg", alt: "Wiimo Voice Agent" },
     },
     {
       years: "2025",
-      company: "Orbinger India",
-      note: "TATA STEEL VENDOR PORTAL",
-      role: "Full Stack Developer",
+      company: "Orbinger India Pvt. Ltd.",
+      note: "AUG 2025 – JAN 2026",
+      role: "Full Stack Developer · Jamshedpur, India",
       summary:
-        "Engineered an enterprise vendor management portal deployed at Tata Steel, an intelligent role-based HRMS AI chatbot on Rails, and an Expo React Native mobile app for industrial weld seam inspection.",
-      stat: ["TATA STEEL", "ENTERPRISE DEPLOYMENT"],
+        "Built and deployed a vendor management system for Tata Steel, automating CAPA, SOP, and SSO workflows across teams. Reduced manual handoff steps via role-based routing and integrated AI-based hazard detection from photos for automatic severity classification.",
+      stat: ["TATA STEEL", "CAPA · SOP · SSO"],
       shot: { src: "/images/projects/lexai.svg", alt: "Tata Steel VMS" },
     },
     {
       years: "2024",
       company: "Seeup Tech",
-      note: "WEB DEV INTERN",
-      role: "Full Stack Web Developer Intern",
+      note: "JUN 2024 – SEP 2024",
+      role: "Web Developer Intern · Jamshedpur, India",
       summary:
-        "Engineered full-stack responsive web applications and high-throughput REST APIs. Bridged modern React client interfaces with scalable Node.js/Express backend architectures.",
-      stat: ["30+ APIS", "TESTED & DEPLOYED"],
+        "Developed React Native mobile applications with Firebase Authentication and real-time inventory tracking for iOS and Android. Shared navigation logic across platforms, reducing duplicate code and improving application maintainability.",
+      stat: ["IOS & ANDROID", "REACT NATIVE + FIREBASE"],
       shot: { src: "/images/projects/dumbdsa.svg", alt: "Seeup Tech Platform" },
     },
     {
       years: "2023 to 2027",
-      company: "R.V.S. College of Eng.",
-      note: "B.TECH CSE",
-      role: "Computer Science & Engineering Undergrad",
+      company: "R.V.S. College of Eng. & Tech.",
+      note: "AUG 2023 – AUG 2027",
+      role: "B.Tech – Computer Science and Engineering · Jamshedpur, Jharkhand",
       summary:
-        "Deep foundation in Data Structures, Advanced Algorithms, Operating Systems, Computer Networks, and Database Engineering. Bridging theoretical rigor into resilient production systems.",
-      stat: ["ACADEMIC RIGOR", "DSA & SYSTEM DESIGN"],
-      shot: { src: "/images/projects/shilpsetu.svg", alt: "Academic Foundation" },
+        "Software Developer with strong foundations in Data Structures & Algorithms and problem-solving, bridging core computer science fundamentals with production AI agents and full-stack systems.",
+      stat: ["B.TECH CSE", "JAMSHEDPUR, JHARKHAND"],
+      shot: { src: "/images/projects/shilpsetu.svg", alt: "R.V.S. College of Engineering and Technology" },
     },
   ];
 
   const benchmarks = [
     {
-      id: "wiimo-latency",
-      title: "Wiimo live speech-to-order turnaround",
-      metric: "480ms",
+      id: "lexai-apis",
+      title: "LexAI — REST APIs across 11 modular services",
+      metric: "20+",
       value: 100,
       isTop: true,
-      url: "#",
+      url: "#impact",
     },
     {
-      id: "tata-throughput",
-      title: "Tata Steel VMS monthly vendor operations",
-      metric: "1.2M",
-      value: 82,
+      id: "shilpsetu-apis",
+      title: "ShilpSetu — REST APIs with JWT, OTP & RBAC",
+      metric: "12+",
+      value: 64,
       isTop: false,
-      url: "#",
+      url: "#impact",
     },
     {
-      id: "dsa-steps",
-      title: "DumbDSA step-by-step algorithm node traces",
-      metric: "650K",
-      value: 68,
-      isTop: false,
-      url: "#",
-    },
-    {
-      id: "lexai-latency",
-      title: "LexAI legal query contextual synthesis",
-      metric: "120ms",
+      id: "shilpsetu-pipeline",
+      title: "ShilpSetu — AI image pipeline stages (BullMQ + Poof.bg)",
+      metric: "10 stages",
       value: 52,
       isTop: false,
-      url: "#",
+      url: "#impact",
     },
     {
-      id: "fuelroute-acc",
-      title: "FuelRoute optimal dispatch computation",
-      metric: "99.8%",
-      value: 40,
+      id: "wiimo-tools",
+      title: "Creative Homme — Custom voice ordering tools",
+      metric: "6 tools",
+      value: 36,
       isTop: false,
-      url: "#",
+      url: "#impact",
+    },
+    {
+      id: "lexai-agents",
+      title: "LexAI — Anthropic Claude AI agent pipelines",
+      metric: "4 agents",
+      value: 26,
+      isTop: false,
+      url: "#impact",
     },
   ];
 
   const projectClippings = [
     {
-      name: "Wiimo",
-      brief: "Production AI voice ordering agent live in Bahrain and Gulf restaurant drive-thrus.",
-      badge: "LIVE IN PRODUCTION",
+      name: "LexAI",
+      brief:
+        "AI Legal Research & Drafting Platform. 4 Anthropic Claude agent pipelines with Indian Kanoon hallucination checks, 20+ REST APIs, BullMQ queues, Razorpay, Next.js 16 & Tiptap.",
+      badge: "MAR 2026",
+    },
+    {
+      name: "ShilpSetu",
+      brief:
+        "AI Artisan Marketplace. 10-stage AI image pipeline (Poof.bg ~100ms, BullMQ + Redis), 12+ REST APIs, Cloudflare R2, Gemini Vision & GPT-4o, Expo/React Native offline-first app.",
+      badge: "SEP 2026",
+    },
+    {
+      name: "Wiimo Voice Agent",
+      brief:
+        "Production AI voice ordering agent for Bahrain with GPT-4o function calling, Whisper STT, OpenAI TTS with VAD barge-in, Redis branch-lock, and Claude API migration.",
+      badge: "FEB–AUG 2026",
     },
     {
       name: "Tata Steel VMS",
-      brief: "Enterprise supplier management portal handling heavy vendor compliance & workflows.",
-      badge: "ENTERPRISE DEPLOYED",
+      brief:
+        "Enterprise vendor management system automating CAPA, SOP, and SSO workflows with role-based routing and AI-based photo hazard detection.",
+      badge: "AUG 2025–JAN 2026",
+    },
+  ];
+
+  const resumeSkills = [
+    {
+      category: "Programming Languages",
+      items: ["Java", "JavaScript", "TypeScript", "Python"],
     },
     {
-      name: "DumbDSA",
-      brief: "Interactive algorithmic execution tracer and tree/graph step-through visualizer.",
-      badge: "OPEN SOURCE",
+      category: "Frontend",
+      items: ["React.js", "Next.js", "Redux", "Tailwind CSS", "React Native"],
     },
     {
-      name: "LexAI",
-      brief: "High-accuracy legal search and real-time citation retrieval with vector embeddings.",
-      badge: "RAG PIPELINE",
+      category: "Backend",
+      items: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "SSE Streaming", "Zod", "Prisma"],
+    },
+    {
+      category: "Databases & DevOps",
+      items: ["MongoDB", "PostgreSQL", "Redis", "Docker", "Git", "GitHub", "GitHub Actions (CI/CD)"],
+    },
+    {
+      category: "AI & Emerging Technologies",
+      items: ["Generative AI", "AI Agents", "LLM Function Calling", "RAG", "Whisper STT", "OpenAI TTS"],
     },
   ];
 
   const articles = [
-    { label: "AI ENGINE", title: "Low-latency voice agent architectures with Whisper and WebSockets", slug: "wiimo" },
-    { label: "ENTERPRISE", title: "Building resilient supplier compliance systems for heavy industry", slug: "tata-steel" },
-    { label: "ALGORITHMS", title: "Visualizing tree traversals and dynamic programming state machines", slug: "dumbdsa" },
-    { label: "FULL STACK", title: "Next.js App Router, strictly typed contracts, and zero CLS", slug: "nextjs" },
+    { label: "CREATIVE HOMME", title: "Real-time SSE streaming, Whisper STT & OpenAI TTS with VAD barge-in", slug: "wiimo" },
+    { label: "ORBINGER · TATA STEEL", title: "Role-based CAPA, SOP, and SSO routing with AI hazard detection", slug: "tata-steel" },
+    { label: "LEXAI · MAR 2026", title: "4 Anthropic Claude agent pipelines with Indian Kanoon API verification", slug: "lexai" },
+    { label: "SHILPSETU · SEP 2026", title: "10-stage BullMQ + Redis AI image pipeline & offline-first Expo app", slug: "shilpsetu" },
   ];
 
   return (
@@ -334,7 +371,7 @@ export function VoxPortfolioApp() {
               </h1>
 
               <p className="openDek pop" style={{ ["--d" as string]: ".9s" }}>
-                A fullstack &amp; AI engineer in Jamshedpur building production voice ordering agents and enterprise systems. Here is how the AI agents, the full-stack apps and the DSA theory fit together.
+                Software Developer with strong foundations in Data Structures &amp; Algorithms. Built and shipped a production AI voice ordering agent for the Bahrain market and an enterprise vendor management system for Tata Steel.
               </p>
             </div>
 
@@ -363,9 +400,9 @@ export function VoxPortfolioApp() {
             Scroll to play ↓
           </p>
 
-          <Link href="/resume" className="madeHow">
+          <button type="button" onClick={() => setResumeOpen(true)} className="madeHow">
             View resume PDF →
-          </Link>
+          </button>
         </div>
       </section>
 
@@ -388,42 +425,42 @@ export function VoxPortfolioApp() {
         >
           <article className="doc">
             <header className="docHead">
-              <span>Wiimo Production Telemetry</span>
-              <span>FEB 2026 — PRESENT</span>
+              <span>Creative Homme · Bahrain Market</span>
+              <span>FEB 2026 — AUG 2026</span>
             </header>
-            <h2 className="docTitle">@wiimo_ai, Bahrain &amp; Gulf Market</h2>
+            <h2 className="docTitle">Production AI Voice Ordering Agent</h2>
             <p>
-              In production, Wiimo handles live customer drive-thru and telephone orders with{" "}
+              Built and shipped a production AI voice ordering agent for the Bahrain market, serving live users with{" "}
               <Hl a={0.2} b={0.3}>
-                sub-500ms latency
+                GPT-4o function calling
               </Hl>{" "}
-              and{" "}
+              across{" "}
               <Hl a={0.28} b={0.36}>
-                100% order accuracy
+                6 custom tools
               </Hl>
-              . Most diners order in conversational Gulf Arabic:{" "}
+              . Engineered real-time{" "}
               <Hl a={0.46} b={0.56}>
-                99.4% speech recognition
+                SSE streaming, Whisper STT, and OpenAI TTS
               </Hl>{" "}
-              powered by fine-tuned OpenAI Whisper.
+              with VAD barge-in for natural mid-response interruption.
             </p>
             <p>
               <Hl a={0.7} b={0.78}>
-                Zero dropped socket connections
+                Redis-backed multi-turn state
               </Hl>{" "}
-              across live restaurant service hours. Deployed with real-time POS webhook sync and{" "}
+              and branch-lock logic prevented cart conflicts across concurrent sessions, followed by a zero-downtime migration to{" "}
               <Hl a={0.74} b={0.82}>
-                GPT-4o function calling
+                Anthropic Claude API
               </Hl>
               .
             </p>
             <p className="docFoot">
-              Source: Wiimo Production Server Telemetry &amp; POS Webhooks. Refreshed live into telemetry/metrics.json.
+              Source: Numan Faisal — Trainee Software Engineer, Creative Homme (Jamshedpur, India).
             </p>
           </article>
 
           <div className="stamp k" style={d(0.86, 0.9)} aria-hidden="true">
-            100%<small>PROD READY</small>
+            6 TOOLS<small>ZERO DOWNTIME</small>
           </div>
 
           <i className="circle k" style={d(0.88, 0.96)} aria-hidden="true" />
@@ -538,7 +575,7 @@ export function VoxPortfolioApp() {
         >
           <figure className="chart">
             <figcaption className="k" style={d(0.16, 0.2)}>
-              Engineering Benchmarks, production verified
+              Shipped Systems &amp; Architecture Scale
             </figcaption>
             <ol>
               {benchmarks.map((bm, l) => (
@@ -557,7 +594,7 @@ export function VoxPortfolioApp() {
             </ol>
             <div className="note k" style={d(0.42, 0.48)}>
               <i className="arrow" aria-hidden="true" />
-              <p>Sub-500ms voice response on live telephone orders</p>
+              <p>20+ REST APIs across 11 modular services in LexAI</p>
             </div>
           </figure>
 
@@ -590,55 +627,123 @@ export function VoxPortfolioApp() {
           </div>
 
           <a
-            href="#roots"
+            href="#skills"
             className="go k"
             style={d(0.86, 0.9, { "--c": "var(--color-studio)", "--on": "#fff" })}
           >
-            Open Projects: explore all 8 systems →
+            Next: Technical Skills →
           </a>
         </div>
       </Chapter>
 
       {/* =========================================================================
-          BEAT 4: CHAPTER 04 — ROOTS (MAP & GEOGRAPHY)
+          BEAT 4: CHAPTER 04 — TECHNICAL SKILLS (RESUME-ONLY)
           ========================================================================= */}
-      <Chapter len={4.5} n="04" title="Roots" world="learn">
+      <Chapter len={3.2} n="04" title="Skills" world="tech">
         <div
+          id="skills"
+          className="camera"
+          data-cam={JSON.stringify([
+            [0.12, 0, 0, 1.06, -0.8],
+            [0.24, 0, 0, 1, 0],
+            [0.85, 0, 0, 1, 0],
+          ])}
+        >
+          <div className="skillsStage">
+            <div className="skillsHeader">
+              <p className="chyron k" style={d(0.14, 0.2)}>
+                Technical Skills
+              </p>
+              <h2 className="skillsTitle k" style={d(0.16, 0.24)}>
+                What I ship with
+              </h2>
+            </div>
+
+            <div className="skillsGrid">
+              {resumeSkills.map((group, idx) => (
+                <article
+                  key={group.category}
+                  className="skillCard k"
+                  style={d(0.22 + 0.08 * idx, 0.32 + 0.08 * idx, {
+                    ["--r" as string]: `${[-1.6, 1.2, -1, 1.5, -1.2][idx % 5]}deg`,
+                  })}
+                >
+                  <img
+                    className="tape"
+                    src={`/vox/tape-${(idx % 3) + 1}.webp`}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      ["--tw" as string]: "34%",
+                      ["--tx" as string]: "33%",
+                      ["--ty" as string]: "-11%",
+                      ["--tr" as string]: `${idx % 2 ? 5 : -4}deg`,
+                    }}
+                  />
+                  <h3 className="skillCardTitle">{group.category}</h3>
+                  <div className="skillTags">
+                    {group.items.map((skill) => (
+                      <span key={skill} className="skillTag">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href="#roots"
+            className="go k"
+            style={d(0.76, 0.84, { "--c": "var(--color-tech)", "--on": "#fff" })}
+          >
+            Next: Roots in Jamshedpur, India →
+          </a>
+        </div>
+      </Chapter>
+
+      {/* =========================================================================
+          BEAT 5: CHAPTER 05 — ROOTS (INDIAN MAP & GEOGRAPHY)
+          ========================================================================= */}
+      <Chapter len={4.5} n="05" title="Roots" world="learn">
+        <div
+          id="roots"
           className="camera"
           data-cam={JSON.stringify([
             [0.12, 0, 0, 1, 0],
-            [0.3, -4, -6, 1.6, 0],
-            [0.5, -4, -6, 1.6, 0],
-            [0.62, 0, 0, 1, 0],
+            [0.26, -8, 2, 1.55, 0],
+            [0.54, -8, 2, 1.55, 0],
+            [0.66, 0, 0, 1, 0],
           ])}
         >
-          <div className="map" aria-hidden="true">
-            <img src="/vox/map.webp" alt="Map" />
-            <img className="mapPin k" src="/vox/pin.webp" alt="" style={d(0.3, 0.34)} />
+          <div className="map">
+            <img src="/vox/map.webp" alt="Map of India highlighting Jamshedpur, Jharkhand" />
+            <img className="mapPin k" src="/vox/pin.webp" alt="Jamshedpur location pin" style={d(0.24, 0.3)} />
           </div>
         </div>
 
-        <div className="callout k" style={d(0.33, 0.37)}>
+        <div className="callout k" style={d(0.28, 0.34)}>
           <b>JAMSHEDPUR</b>
           <p>
-            India&apos;s Steel City and industrial engineering hub, home to <Hl a={0.36} b={0.42}>Tata Steel</Hl>
+            Jharkhand, India — base for <Hl a={0.32} b={0.4}>Creative Homme, Orbinger &amp; Tata Steel</Hl>
           </p>
         </div>
 
-        <div className="callout calloutTwo k" style={d(0.4, 0.44)}>
+        <div className="callout calloutTwo k" style={d(0.38, 0.44)}>
           <b>2023–27</b>
-          <p>B.Tech Computer Science with deep theoretical foundations in algorithms</p>
+          <p>B.Tech Computer Science &amp; Engineering at R.V.S. College of Engineering and Technology</p>
         </div>
 
         <div className="headlines">
-          <p className="chyron k" style={d(0.6, 0.63)}>
-            Engineering Disciplines
+          <p className="chyron k" style={d(0.64, 0.68)}>
+            Production Highlights
           </p>
           {articles.map((item, s) => (
             <div
               key={item.slug}
               className="headline k"
-              style={d(0.64 + 0.045 * s, 0.67 + 0.045 * s, {
+              style={d(0.68 + 0.045 * s, 0.72 + 0.045 * s, {
                 ["--r" as string]: `${[-2, 1.5, -1, 2, -1.5][s % 5]}deg`,
               })}
             >
@@ -649,11 +754,11 @@ export function VoxPortfolioApp() {
         </div>
 
         <a
-          href="#contact"
+          href="mailto:numanfaisal980@gmail.com"
           className="go k"
           style={d(0.9, 0.94, { "--c": "var(--color-learn)", "--on": "var(--color-ink)" })}
         >
-          Open Roots: discuss engineering opportunities →
+          Contact Numan Faisal: numanfaisal980@gmail.com →
         </a>
       </Chapter>
 
@@ -677,16 +782,16 @@ export function VoxPortfolioApp() {
                   on: "#fff",
                 },
                 {
-                  href: "#impact",
-                  title: "Systems",
-                  sub: "enterprise software & full-stack apps",
+                  href: "#skills",
+                  title: "Skills",
+                  sub: "TypeScript, Next.js, Node.js, Redis & AI Agents",
                   color: "var(--color-studio)",
                   on: "#fff",
                 },
                 {
                   href: "mailto:numanfaisal980@gmail.com",
                   title: "Contact",
-                  sub: "hire or collaborate: numanfaisal980@gmail.com",
+                  sub: "7033973818 · numanfaisal980@gmail.com",
                   color: "var(--color-learn)",
                   on: "var(--color-ink)",
                 },
@@ -708,8 +813,8 @@ export function VoxPortfolioApp() {
             </nav>
 
             <p className="endFoot k" style={d(0.62, 0.7)}>
-              Engineered with 100% fidelity to Avi Vashishta&apos;s Vox explained system. Available for SDE, Full-Stack and AI Engineering roles.{" "}
-              <a href="mailto:numanfaisal980@gmail.com">Send an email directly →</a>
+              Numan Faisal · Jamshedpur, India · Mobile: 7033973818 ·{" "}
+              <a href="mailto:numanfaisal980@gmail.com">numanfaisal980@gmail.com</a>
             </p>
           </div>
 
@@ -718,6 +823,206 @@ export function VoxPortfolioApp() {
           </figure>
         </div>
       </section>
+
+      {resumeOpen && (
+        <div
+          className="resumeModalBackdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Numan Faisal Resume"
+          onClick={() => setResumeOpen(false)}
+        >
+          <div className="resumeModal" onClick={(e) => e.stopPropagation()}>
+            <div className="resumeModalBar">
+              <span>Numan_Faisal_Resume.pdf</span>
+              <div className="resumeModalActions">
+                <button
+                  type="button"
+                  className="resumeBtn resumeBtnPrimary"
+                  onClick={() => window.print()}
+                >
+                  Save / Print PDF
+                </button>
+                <button
+                  type="button"
+                  className="resumeBtn"
+                  onClick={() => setResumeOpen(false)}
+                  aria-label="Close resume modal"
+                >
+                  Close ✕
+                </button>
+              </div>
+            </div>
+
+            <div className="resumeScroll">
+              <div className="resumeSheet">
+                <h1>Numan Faisal</h1>
+                <p className="resumeContactLine">
+                  <strong>Mobile:</strong> 7033973818 | <strong>Email:</strong>{" "}
+                  <a href="mailto:numanfaisal980@gmail.com">numanfaisal980@gmail.com</a> |{" "}
+                  <strong>LinkedIn</strong> | <strong>Github</strong> | <strong>Leetcode</strong>
+                </p>
+
+                <h2 className="resumeSecTitle">Professional Summary</h2>
+                <p>
+                  Software Developer with strong foundations in <strong>Data Structures &amp; Algorithms</strong> and
+                  problem-solving. Built and shipped a <strong>production AI voice ordering agent</strong> for the
+                  Bahrain market as a <strong>Trainee Software Engineer at Creative Homme</strong>, and an enterprise
+                  vendor management system for <strong>Tata Steel</strong>. Experienced in{" "}
+                  <strong>React.js, Node.js, LLM-based systems (GPT-4o, Claude API)</strong>, and full-stack
+                  development.
+                </p>
+
+                <h2 className="resumeSecTitle">Work Experience</h2>
+                <div className="resumeRowHead">
+                  <strong>Trainee Software Engineer</strong>
+                  <span>Feb 2026 – Aug 2026</span>
+                </div>
+                <div className="resumeRowSub">
+                  <span>Creative Homme</span>
+                  <span>Jamshedpur, India</span>
+                </div>
+                <ul className="resumeBullets">
+                  <li>
+                    Built and shipped a production <strong>AI voice ordering agent</strong> for the Bahrain market,
+                    serving live users with <strong>GPT-4o function calling across 6 custom tools</strong>.
+                  </li>
+                  <li>
+                    Engineered real-time <strong>SSE streaming, Whisper STT, and OpenAI TTS with VAD barge-in</strong>,
+                    enabling natural mid-response interruption for a smoother voice experience.
+                  </li>
+                  <li>
+                    Designed <strong>Redis-backed</strong> multi-turn conversation state and branch-lock logic,
+                    preventing cart conflicts across concurrent sessions and restaurant switches.
+                  </li>
+                  <li>
+                    Led a mid-production migration from <strong>OpenAI to Anthropic Claude API</strong>, refactoring
+                    streaming, tool injection, and cart-state logic with <strong>zero user-facing downtime</strong>.
+                  </li>
+                </ul>
+
+                <div className="resumeRowHead">
+                  <strong>Full Stack Developer</strong>
+                  <span>Aug 2025 – Jan 2026</span>
+                </div>
+                <div className="resumeRowSub">
+                  <span>Orbinger India Pvt. Ltd.</span>
+                  <span>Jamshedpur, India</span>
+                </div>
+                <ul className="resumeBullets">
+                  <li>
+                    Built and deployed a vendor management system for <strong>Tata Steel</strong>, automating CAPA,
+                    SOP, and SSO workflows across teams.
+                  </li>
+                  <li>
+                    Reduced manual handoff steps by introducing <strong>role-based routing</strong> and structured
+                    responsibility assignment across operational workflows.
+                  </li>
+                  <li>
+                    Integrated <strong>AI-based hazard detection</strong> from photos, enabling automatic severity
+                    classification and faster escalation to the appropriate team member.
+                  </li>
+                </ul>
+
+                <div className="resumeRowHead">
+                  <strong>Web Developer Intern</strong>
+                  <span>Jun 2024 – Sep 2024</span>
+                </div>
+                <div className="resumeRowSub">
+                  <span>Seeup Tech</span>
+                  <span>Jamshedpur, India</span>
+                </div>
+                <ul className="resumeBullets">
+                  <li>
+                    Developed <strong>React Native</strong> mobile applications with{" "}
+                    <strong>Firebase Authentication</strong> and real-time inventory tracking for iOS and Android.
+                  </li>
+                  <li>
+                    Shared navigation logic across platforms, reducing duplicate code and improving application
+                    maintainability.
+                  </li>
+                </ul>
+
+                <h2 className="resumeSecTitle">Projects</h2>
+                <div className="resumeRowHead">
+                  <span>
+                    <strong>LexAI</strong> — AI Legal Research &amp; Drafting Platform |{" "}
+                    <em>Next.js, TypeScript, Express.js, PostgreSQL, Redis</em> | Github
+                  </span>
+                  <span>Mar 2026</span>
+                </div>
+                <ul className="resumeBullets">
+                  <li>
+                    Architected <strong>4 AI agent pipelines</strong> for research, drafting, compliance, and case
+                    analysis using <strong>Anthropic Claude</strong>, with hallucination checks against the Indian
+                    Kanoon API.
+                  </li>
+                  <li>
+                    Developed <strong>20+ REST APIs across 11 modular services</strong> using TypeScript,
+                    Prisma/PostgreSQL, and Redis, enabling WhatsApp workflows, voice transcription, and automated
+                    PDF/DOCX generation.
+                  </li>
+                  <li>
+                    Implemented <strong>JWT-based authentication</strong>, Redis-backed rate limiting and tiered
+                    subscription plans via Razorpay, with <strong>BullMQ</strong> background queues for async processing.
+                  </li>
+                  <li>
+                    Built the Frontend with <strong>Next.js 16/React 19</strong>, integrating a Tiptap rich text editor
+                    and Redux Toolkit.
+                  </li>
+                </ul>
+
+                <div className="resumeRowHead">
+                  <span>
+                    <strong>ShilpSetu</strong> - AI Artisan Marketplace |{" "}
+                    <em>Node.js, TypeScript, PostgreSQL, Redis, React Native</em> | GitHub | Live
+                  </span>
+                  <span>Sep 2026</span>
+                </div>
+                <ul className="resumeBullets">
+                  <li>
+                    Built a <strong>10-stage AI image pipeline</strong> (background removal, studio reconstruction,
+                    lighting, shadow, multi-format export) with BullMQ + Redis concurrent workers, automating background
+                    removal via Poof.bg (~100ms).
+                  </li>
+                  <li>
+                    Developed <strong>12+ REST APIs</strong> using TypeScript, Prisma/PostgreSQL, and Redis, with{" "}
+                    <strong>JWT</strong> and OTP-based auth, RBAC, and rate limiting, plus{" "}
+                    <strong>Cloudflare R2</strong> for scalable asset storage.
+                  </li>
+                  <li>
+                    Integrated <strong>Google Gemini Vision and OpenAI GPT-4o</strong> for product analysis, catalog
+                    generation, and craft-aware style detection across pottery, handloom, and metalwork, with live
+                    pricing via <strong>Tavily Search API</strong>.
+                  </li>
+                  <li>
+                    Built the Frontend as an offline-first mobile app with{" "}
+                    <strong>Expo/React Native, Zustand + AsyncStorage</strong>, multilingual{" "}
+                    <strong>voice-to-catalog AI</strong>, and real-time artisan-buyer messaging.
+                  </li>
+                </ul>
+
+                <h2 className="resumeSecTitle">Technical Skills</h2>
+                {resumeSkills.map((group) => (
+                  <p key={group.category} className="resumeSkillRow">
+                    <strong>{group.category}:</strong> {group.items.join(", ")}
+                  </p>
+                ))}
+
+                <h2 className="resumeSecTitle">Education</h2>
+                <div className="resumeRowHead">
+                  <strong>R.V.S. College of Engineering and Technology</strong>
+                  <span>Jamshedpur, Jharkhand</span>
+                </div>
+                <div className="resumeRowSub">
+                  <span>B.Tech – Computer Science and Engineering</span>
+                  <span>Aug 2023 – Aug 2027</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
