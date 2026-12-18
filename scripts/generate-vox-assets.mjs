@@ -1,7 +1,7 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
-const dir = path.join(__dirname, "public", "vox");
+const dir = path.join(process.cwd(), "public", "vox");
 if (!fs.existsSync(dir)) {
   fs.mkdirSync(dir, { recursive: true });
 }
