@@ -1,4 +1,4 @@
-const fs = require("fs");
+import fs from "node:fs";
 
 const css = fs.readFileSync("d:\\portfolio\\scratch_ref.css", "utf8");
 

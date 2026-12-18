@@ -6,7 +6,7 @@ import profileData from "@/data/profile.json";
 import experienceData from "@/data/experience.json";
 import projectsData from "@/data/projects.json";
 
-function d(a: number, b: number, extra?: Record<string, any>): React.CSSProperties {
+function d(a: number, b: number, extra?: Record<string, string | number>): React.CSSProperties {
   return { "--a": a, "--b": b, ...extra } as React.CSSProperties;
 }
 

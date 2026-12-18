@@ -1,5 +1,5 @@
-const https = require("https");
-const fs = require("fs");
+import https from "node:https";
+import fs from "node:fs";
 
 const cssUrls = [
   '/_next/static/immutable/chunks/42aa-2hvfmah1.css',

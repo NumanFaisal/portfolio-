@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, Suspense } from "react";
+import { useEffect, useMemo, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Environment, MeshDistortMaterial, Sphere } from "@react-three/drei";
 import * as THREE from "three";
@@ -9,15 +9,16 @@ function FloatingOrb() {
   const meshRef = useRef<THREE.Mesh>(null);
   const mouse = useRef({ x: 0, y: 0 });
 
-  // Track mouse
-  if (typeof window !== "undefined") {
-    window.onmousemove = (e) => {
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
       mouse.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       mouse.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
-  }
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!meshRef.current) return;
     // Smooth tilt toward cursor
     meshRef.current.rotation.x = THREE.MathUtils.lerp(
@@ -62,18 +63,20 @@ function FloatingOrb() {
 
 function Particles() {
   const count = 80;
-  const positionsRef = useRef<Float32Array>(
-    new Float32Array(
-      Array.from({ length: count * 3 }, () => (Math.random() - 0.5) * 10)
-    )
-  );
+  const positions = useMemo(() => {
+    const values = new Float32Array(count * 3);
+    for (let i = 0; i < values.length; i++) {
+      values[i] = ((i * 17 + 11) % 101) / 10 - 5;
+    }
+    return values;
+  }, [count]);
 
   return (
     <points>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          args={[positionsRef.current, 3]}
+          args={[positions, 3]}
         />
       </bufferGeometry>
       <pointsMaterial

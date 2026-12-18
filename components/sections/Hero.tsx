@@ -36,11 +36,10 @@ const item: Variants = {
 };
 
 export function Hero() {
-  const [greeting, setGreeting] = useState("");
+  const [greeting] = useState(getTimeGreeting);
   const [showCanvas, setShowCanvas] = useState(false);
 
   useEffect(() => {
-    setGreeting(getTimeGreeting());
     // Load 3D canvas after first paint
     const id = requestAnimationFrame(() => setShowCanvas(true));
     return () => cancelAnimationFrame(id);

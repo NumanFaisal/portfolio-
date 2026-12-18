@@ -1,4 +1,4 @@
-const fs = require("fs");
+import fs from "node:fs";
 
 const svg = `<svg viewBox="0 0 1000 800" width="1000" height="800" xmlns="http://www.w3.org/2000/svg">
   <defs>
